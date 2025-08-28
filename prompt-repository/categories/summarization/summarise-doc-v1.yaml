@@ -1,0 +1,54 @@
+id: summarise-doc-v1
+name: "Document Summarization Prompt"
+category: "summarization"
+description: "Summarizes long documents into concise, clear overviews."
+author: "Debasis"
+created_at: "2025-08-28"
+last_updated: "2025-08-28"
+version: "1.0.0"
+status: "production-ready"
+tags: ["summarization", "nlp", "productivity"]
+
+prompt_text: |
+  You are a highly skilled summarization assistant.
+  Summarize the following document into **3-5 bullet points**
+  highlighting the key facts, insights, and action items.
+  Maintain neutrality and avoid opinions.
+
+variables:
+  - name: document_text
+    type: string
+    description: "The full text of the document to summarize"
+
+input_format: "Raw text document"
+output_format: "Markdown bullet points"
+
+examples:
+  - input: |
+      "The board meeting was held on August 27. The main agenda was
+       budget approvals, new hiring plans, and technology upgrades."
+    output: |
+      - Meeting date: August 27
+      - Agenda: budget approvals, hiring, tech upgrades
+      - Key actions: move ahead with hiring, budget approved
+
+evaluation:
+  metrics:
+    - relevance
+    - conciseness
+    - factual_accuracy
+  test_cases: tests/summarization-tests.json
+
+compatibility:
+  preferred_models:
+    - "gpt-4o-mini"
+    - "mistral-instruct"
+  token_budget:
+    prompt_tokens_max: 6000
+    response_tokens_max: 800
+
+guardrails:
+  dos:
+    - "Be concise and factual."
+  donts:
+    - "Add opinions."

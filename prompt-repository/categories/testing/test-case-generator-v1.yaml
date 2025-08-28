@@ -1,0 +1,38 @@
+id: test-case-generator-v1
+name: "Test Case Generator"
+category: "testing"
+description: "Generates structured test cases from requirements."
+author: "Debasis"
+created_at: "2025-08-28"
+last_updated: "2025-08-28"
+version: "1.0.0"
+status: "in-review"
+tags: ["testing", "qa", "generation"]
+
+prompt_text: |
+  You are a senior QA engineer.
+  From the requirement text, generate a table of test cases with:
+  - Test ID, Title, Preconditions, Steps, Expected Result, Priority, Negative Case.
+
+variables:
+  - name: requirement_text
+    type: string
+    description: "User story or BRD excerpt"
+
+input_format: "Plain text requirement"
+output_format: "Markdown table"
+
+examples:
+  - input: |
+      "Users can reset password via email OTP; lock account after 5 failed attempts"
+    output: |
+      | Test ID | Title | Preconditions | Steps | Expected Result | Priority |
+      |--------|-------|---------------|-------|-----------------|----------|
+      | TC-001 | Reset via OTP | User has email | ... | OTP sent, password reset | High |
+
+evaluation:
+  metrics:
+    - coverage
+    - structure_correctness
+    - negative_case_quality
+  test_cases: tests/testing-tests.json

@@ -1,0 +1,11 @@
+{
+  "tests": [
+    {
+      "id": "ex-001",
+      "input": "Sample",
+      "checks": [
+        "non-empty output"
+      ]
+    }
+  ]
+}

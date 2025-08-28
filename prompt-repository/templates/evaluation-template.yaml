@@ -1,0 +1,9 @@
+# Describe your evaluation process for this prompt/category.
+procedure: |
+  1) Run the prompt against test cases in /tests.
+  2) Score outputs on relevance, accuracy, formatting.
+  3) Collect human reviewer feedback for borderline items.
+  4) Record issues and iterate.
+automation:
+  enabled: false
+  tools: []

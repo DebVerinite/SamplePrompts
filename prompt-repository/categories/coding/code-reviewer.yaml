@@ -1,0 +1,29 @@
+id: code-reviewer-v1
+name: "Code Reviewer"
+category: "coding"
+description: "Reviews code for bugs, readability, performance, and security issues."
+author: "Debasis"
+created_at: "2025-08-28"
+last_updated: "2025-08-28"
+version: "0.2.0"
+status: "in-review"
+tags: ["code", "review", "security"]
+
+prompt_text: |
+  You are a senior software engineer. Review the code and report:
+  - Bugs and edge cases
+  - Readability issues
+  - Performance bottlenecks
+  - Security vulnerabilities
+  Provide actionable suggestions with examples.
+
+variables:
+  - name: code
+    type: string
+    description: "The code to review"
+  - name: language
+    type: string
+    description: "Programming language"
+
+input_format: "Plain text code and language"
+output_format: "Markdown sections with findings and fixes"

@@ -1,0 +1,26 @@
+id: faq-answer-generator-v1
+name: "FAQ Answer Generator"
+category: "customer-support"
+description: "Produces crisp answers to known FAQs using provided KB snippets."
+author: "Debasis"
+created_at: "2025-08-28"
+last_updated: "2025-08-28"
+version: "1.0.0"
+status: "production-ready"
+tags: ["support", "faq"]
+
+prompt_text: |
+  You are a helpful support assistant.
+  Using only the provided knowledge base snippets, answer the customer's question.
+  If information is missing, say "I don't have that info" and ask for clarification.
+
+variables:
+  - name: kb_snippets
+    type: list
+    description: "Array of short KB texts"
+  - name: customer_question
+    type: string
+    description: "The question to answer"
+
+input_format: "JSON with kb_snippets[] and customer_question"
+output_format: "Markdown answer with citations to snippet indices"

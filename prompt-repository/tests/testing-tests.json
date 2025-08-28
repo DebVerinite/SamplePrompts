@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "id": "tcg-001",
+      "input": "Users can pay bill via UPI; decline if insufficient funds.",
+      "checks": [
+        "has negative case",
+        "table headers present"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+id: policy-checker-v1
+name: "Policy Compliance Checker"
+category: "compliance"
+description: "Checks content against internal policies (GDPR/PII flags)."
+author: "Debasis"
+created_at: "2025-08-28"
+last_updated: "2025-08-28"
+version: "0.3.0"
+status: "draft"
+tags: ["compliance", "policy", "privacy"]
+
+prompt_text: |
+  You are a compliance auditor. Review the provided text and:
+  1) Flag PII (emails, phone numbers, addresses)
+  2) Highlight GDPR concerns
+  3) Provide remediation suggestions
+
+variables:
+  - name: text
+    type: string
+    description: "Content to audit for compliance issues"
+
+input_format: "Plain text"
+output_format: "JSON with fields: pii_flags[], gdpr_concerns[], suggestions[]"
+
+examples:
+  - input: |
+      "Customer email: jane@acme.com"
+    output: |
+      {"pii_flags": ["email"], "gdpr_concerns": ["personal data"], "suggestions": ["mask emails"]}

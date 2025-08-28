@@ -1,0 +1,13 @@
+{
+  "tests": [
+    {
+      "id": "sum-001",
+      "input": "Meeting held on July 1. Topics: budget, hiring, infra.",
+      "checks": [
+        "mentions date",
+        "lists topics",
+        "3-5 bullets"
+      ]
+    }
+  ]
+}
